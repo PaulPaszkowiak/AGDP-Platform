@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0-candidate",
+  "projects": [
+    {
+      "projectId": "agdp",
+      "path": "Platform",
+      "role": "serial"
+    }
+  ],
+  "roles": [
+    "Developer",
+    "QA"
+  ],
+  "skills": [],
+  "tools": [
+    "runtime/registry/local-tools.json"
+  ],
+  "errors": [],
+  "task": "runtime/BOOTSTRAP_STATE.json",
+  "budget": "02_KI_Effizienz/K20_Ressourcenmanagement.md",
+  "telemetry": "runtime/metrics/local.json",
+  "production": false
+}

@@ -65,11 +65,14 @@ if($Action -eq "resume"){
 }
 if($changed){Write-Record $cache @{schemaVersion=1;files=$files}}
 if($Action -eq "index"){return [pscustomobject]@{count=$files.Count;changed=$changed}}
- $hits=@($(foreach($item in ($files|Sort-Object @{Expression={$_.module -ne $Query}},file)){
+$selected=@($files|Where-Object module -eq $Query)
+if(!$selected.Count){$selected=$files}
+$hits=@($(foreach($item in $selected){
     Assert-Time
     $match=Select-String -LiteralPath (Join-Path $root $item.file) -SimpleMatch -Pattern $Query|Select-Object -First 1
     if($match){[pscustomobject]@{file=$item.file;range=$match.LineNumber;contentHash=$item.sha256;text=$match.Line.Substring(0,[Math]::Min(160,$match.Line.Length))}}
 }) | Select-Object -First 5)
 [pscustomobject]@{taskId=$state.taskId;sourceRevision=(Get-FileHash $cache).Hash;relevantRecordIds=$hits.file;excerpts=$hits;excludedPaths=@("runtime",".git","assets");limit=5;retrievalRounds=1;freshness="sha256"}
 }finally{$mutex.Dispose()}
+
 

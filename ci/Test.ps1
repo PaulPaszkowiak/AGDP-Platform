@@ -19,11 +19,18 @@ Set-Content "$case/06_Bootstrap/Prompts/P04_Test.md" '# P04'
 foreach($id in 'probe-a','probe-b'){
     if((& "$dir/New-Project.ps1" $id).action -ne 'create'){throw 'dry run'}
     if((& "$dir/New-Project.ps1" $id -Apply).action -ne 'created'){throw 'generate'}
-    if((& "$dir/New-Project.ps1" $id -Apply).action -ne 'synthetic-failure'){throw 'duplicate'}
+    if((& "$dir/New-Project.ps1" $id -Apply).action -ne 'unchanged'){throw 'duplicate'}
 }
 Copy-Item "$src/Loopback.cs","$src/Template/Shared/Rules.cs" "$case/Protocol"
 Set-Content "$case/Protocol/NuGet.Config" '<configuration><packageSources><clear/></packageSources></configuration>'
 Set-Content "$case/Protocol/Protocol.csproj" '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType></PropertyGroup></Project>'
+# Reserved Windows names must fail on Linux runners too.
+foreach($invalidId in 'con','aux','com1'){
+    $rejected=$false
+    try { & "$dir/New-Project.ps1" $invalidId | Out-Null }
+    catch { $rejected=$_.Exception.Message -eq 'ID' }
+    if(!$rejected){throw 'Reserved name accepted'}
+}
 Push-Location "$case/Protocol"
 try{
     dotnet build -c Release --disable-build-servers -v:q

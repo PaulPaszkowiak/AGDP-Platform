@@ -1,9 +1,9 @@
 name: Platform checks
 on:
   push:
-    branches: [main, develop, 'feature/**', 'candidate/**']
+    branches: [master, develop, 'feature/**', 'candidate/**']
   pull_request:
-    branches: [main, develop]
+    branches: [master, develop]
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,7 +12,6 @@ concurrency:
   cancel-in-progress: true
 jobs:
   checks:
-    if: vars.AGDP_CI_ENABLED == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

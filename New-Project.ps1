@@ -18,8 +18,8 @@ if(Test-Path $path){
 }
 $source=Join-Path $PSScriptRoot Template
 $files=[ordered]@{}
-foreach($file in 'global.json','NuGet.Config','Smoke.csproj','Smoke.sln','project.godot','Smoke.tscn','Client/Smoke.cs','Shared/Rules.cs','Tests/Check.ps1'){
-    $src=Get-Item -LiteralPath "$source/$file"
+foreach($file in '.gitignore','.gitattributes','global.json','NuGet.Config','Smoke.csproj','Smoke.sln','project.godot','Smoke.tscn','Client/Smoke.cs','Shared/Rules.cs','Tests/Check.ps1'){
+    $src=Get-Item -Force -LiteralPath "$source/$file"
     if($src.LinkType -or (Get-Item $src.DirectoryName).LinkType){throw 'Link'}
     $files[$file]=[IO.File]::ReadAllText($src.FullName).Replace('__ID__',$Id)
 }

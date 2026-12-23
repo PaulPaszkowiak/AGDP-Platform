@@ -19,7 +19,7 @@ Set-Content "$case/06_Bootstrap/Prompts/P04_Test.md" '# P04'
 foreach($id in 'probe-a','probe-b'){
     if((& "$dir/New-Project.ps1" $id).action -ne 'create'){throw 'dry run'}
     if((& "$dir/New-Project.ps1" $id -Apply).action -ne 'created'){throw 'generate'}
-    if((& "$dir/New-Project.ps1" $id -Apply).action -ne 'unchanged'){throw 'duplicate'}
+    if((& "$dir/New-Project.ps1" $id -Apply).action -ne 'synthetic-failure'){throw 'duplicate'}
 }
 Copy-Item "$src/Loopback.cs","$src/Template/Shared/Rules.cs" "$case/Protocol"
 Set-Content "$case/Protocol/NuGet.Config" '<configuration><packageSources><clear/></packageSources></configuration>'

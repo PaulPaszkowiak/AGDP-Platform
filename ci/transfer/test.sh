@@ -14,19 +14,23 @@ cleanup() {
   if [[ -n "$dbid" ]]; then docker rm -fv "$dbid" >/dev/null; fi
   if [[ -n "$netid" ]]; then docker network rm "$netid" >/dev/null; fi
   rm -f -- "$tmp"/game{1,2}.dump
+  if [[ -d "$tmp/build" && ! -L "$tmp/build" ]]; then rm -rf -- "$tmp/build"; fi
   rmdir "$tmp"
 }
 trap cleanup EXIT
-dotnet restore --locked-mode
-dotnet publish --no-restore -c Release -o bin/transfer -p:UseAppHost=false
-mkdir -p bin/transfer/fixture
-cp fixture/*.json bin/transfer/fixture/
-chmod -R a+rX bin/transfer
+sdk=mcr.microsoft.com/dotnet/sdk:10.0.405
 pg=postgres:17.12-bookworm
 app=mcr.microsoft.com/dotnet/runtime:10.0
-docker pull "$pg" >/dev/null
-docker pull "$app" >/dev/null
-for image in "$pg" "$app"; do docker image inspect -f '{{index .RepoDigests 0}}' "$image"; done
+for image in "$sdk" "$pg" "$app"; do
+  docker pull "$image" >/dev/null
+  docker image inspect -f '{{index .RepoDigests 0}}' "$image"
+done
+mkdir "$tmp/build"
+cp ./*.cs Transfer.csproj packages.lock.json "$tmp/build/"
+docker run --rm --user "$(id -u):$(id -g)" -e DOTNET_CLI_TELEMETRY_OPTOUT -e DOTNET_NOLOGO -e HOME=/tmp -e DOTNET_CLI_HOME=/tmp -v "$tmp/build:/src" -w /src "$sdk" sh -ec 'dotnet restore --locked-mode && dotnet publish --no-restore -c Release -o /src/out -p:UseAppHost=false'
+mkdir -p "$tmp/build/out/fixture"
+cp fixture/*.json "$tmp/build/out/fixture/"
+chmod -R a+rX "$tmp/build/out"
 netid=$(docker network create --internal "agdp-$(openssl rand -hex 8)")
 export POSTGRES_PASSWORD GAME1 GAME2
 POSTGRES_PASSWORD=$(openssl rand -hex 32)
@@ -44,7 +48,7 @@ ready() {
   exit 1
 }
 testapp() {
-  appid=$(docker create --network "$netid" --user 1654:1654 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=32m --cap-drop ALL --security-opt no-new-privileges -e GAME1 -e GAME2 -v "$PWD/bin/transfer:/test:ro" -w /test "$app" dotnet Transfer.dll "$1")
+  appid=$(docker create --network "$netid" --user 1654:1654 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=32m --cap-drop ALL --security-opt no-new-privileges -e GAME1 -e GAME2 -v "$tmp/build/out:/test:ro" -w /test "$app" dotnet Transfer.dll "$1")
   docker start -a "$appid"
   test "$(docker inspect -f '{{.State.ExitCode}}' "$appid")" = 0
   docker rm "$appid" >/dev/null

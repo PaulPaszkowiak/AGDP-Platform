@@ -11,7 +11,9 @@ sealed class Store : IDisposable
         var options=new NpgsqlConnectionStringBuilder {
             Host="db",Database=database,Username=$"player{id}",
             Password=Environment.GetEnvironmentVariable($"GAME{id}") ?? throw new Exception("Missing fixture credential"),
-            Pooling=false,Timeout=5,CommandTimeout=5,SslMode=SslMode.Disable
+            // Synthetic, isolated bridge only. No Kerberos infrastructure in this fixture.
+            Pooling=false,Timeout=5,CommandTimeout=5,SslMode=SslMode.Disable,
+            GssEncryptionMode=GssEncryptionMode.Disable
         };
         connection=new NpgsqlConnection(options.ConnectionString);
         try {connection.Open();} catch {connection.Dispose(); throw;}

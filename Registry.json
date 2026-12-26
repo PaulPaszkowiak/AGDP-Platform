@@ -12,7 +12,14 @@
     "Developer",
     "QA"
   ],
-  "skills": [],
+  "skills": ["Workspace/skills.json"],
+  "workspaceCandidate": {
+    "version": "0.3.0",
+    "generator": "Workspace/New-Workspace.ps1",
+    "context": "Workspace/workspace.mjs",
+    "test": "Workspace/Test-Workspace.ps1",
+    "requires": "AGDP local GameReady 0.2.0-candidate, PowerShell 7, Node 24 with SQLite FTS5"
+  },
   "tools": [
     "runtime/registry/local-tools.json",
     "Platform/Foundation.ps1",

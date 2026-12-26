@@ -1,9 +1,44 @@
+# Lokale Entwicklung und Build-Ausgaben
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+*.sln.docstates
+.DS_Store
+Thumbs.db
 bin/
 obj/
 .cache/
+.godot/
+.mono/
+TestResults/
+artifacts/
+exports/
+logs/
 *.log
-.env*
+# Nur lokale Daten und Zugangsdaten
+runtime/
+.env
+.env.*
+!.env.example
 *.key
 *.pem
+*.p12
+*.pfx
+*.secret
+*.keystore
+*.jks
 secrets/
-.vs/
+credentials/
+export_credentials.cfg
+*.publishsettings
+*.pubxml
+# Spiele und private Quelldaten bleiben außerhalb des Plattform-Repos
+/Games/
+/Projects/
+/Assets/
+/Private/
+*.blend
+*.blend1
+*.psd

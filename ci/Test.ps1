@@ -8,7 +8,7 @@ foreach($sub in 'Platform','runtime/registry','runtime/checkpoints','00_Projekt'
     [void][IO.Directory]::CreateDirectory("$case/$sub")
 }
 Copy-Item "$src/*.ps1" $dir
-Copy-Item "$src/Template" $dir -Recurse
+Copy-Item "$src/Template" $dir -Recurse -Force
 @{workspacePath=$case;currentCheckpoint='runtime/checkpoints/test.json';taskId='ci';status='running'}|ConvertTo-Json|Set-Content "$case/runtime/BOOTSTRAP_STATE.json"
 Copy-Item "$case/runtime/BOOTSTRAP_STATE.json" "$case/runtime/checkpoints/test.json"
 '[]'|Set-Content "$case/runtime/registry/baseline.json"
@@ -19,6 +19,7 @@ Set-Content "$case/06_Bootstrap/Prompts/P04_Test.md" '# P04'
 foreach($id in 'probe-a','probe-b'){
     if((& "$dir/New-Project.ps1" $id).action -ne 'create'){throw 'dry run'}
     if((& "$dir/New-Project.ps1" $id -Apply).action -ne 'created'){throw 'generate'}
+    foreach($dot in '.gitignore','.gitattributes'){if(!(Test-Path -LiteralPath "$case/runtime/projects/$id/$dot")){throw 'Missing Git metadata'}}
     if((& "$dir/New-Project.ps1" $id -Apply).action -ne 'unchanged'){throw 'duplicate'}
 }
 Copy-Item "$src/Loopback.cs","$src/Template/Shared/Rules.cs" "$case/Protocol"

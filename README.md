@@ -12,6 +12,10 @@ Der Test verwendet synthetische Dateien, prüft Index, Wiederaufnahme, Fehlererk
 
 ## Änderungen
 
-Eine Änderung beginnt auf feature/<name> von develop. Nach lokalem Test und Review geht sie über einen Pull Request nach develop. Für main nur einen geprüften Stand aus develop übernehmen. Auf GitHub Free gelten diese Regeln für das private Repository als manueller Prozess.
+Eine Änderung beginnt auf feature/<name> von develop. Nach lokalem Test und Review geht sie über einen Pull Request nach develop. Für master nur einen geprüften Stand aus develop per Pull Request übernehmen. Der erforderliche GitHub-Actions-Check heißt `checks`. Bei nur einem Maintainer ist keine zweite Genehmigung vorgeschrieben.
 
-Der Workflow nutzt einen Standard-Linux-Runner mit Leserechten und einem Zeitlimit von fünf Minuten. Jobs laufen nur bei gesetzter Repositoryvariable AGDP_CI_ENABLED=true. Vor Aktivierung das verfügbare Kontingent und eine wirksame Kostensperre prüfen. Übersprungene Jobs sind kein Testnachweis. Kein Deployment, keine Produktionsschlüssel.
+Der Workflow nutzt einen Standard-Linux-Runner mit Leserechten und einem Zeitlimit von fünf Minuten. Übersprungene Jobs sind kein Testnachweis. Kein Deployment, keine Produktionsschlüssel.
+
+## Sichtbarkeit
+
+Nur die Entwicklungsplattform ist öffentlich. Spiele, eigene Assets, lokale Zustände und Zugangsdaten gehören in getrennte private Arbeitsbereiche. Die Ignore-Regeln gelten für neue Dateien. Vor jedem Push den vorgemerkten Diff prüfen. Für Git-Befehle reichen Git und PowerShell 7 aus.

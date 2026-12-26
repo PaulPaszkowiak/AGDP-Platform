@@ -37,4 +37,5 @@ try{
     dotnet build -c Release --disable-build-servers -v:q
     dotnet bin/Release/net10.0/Protocol.dll
 }finally{Pop-Location}
+node "$PSScriptRoot/Workspace.mjs"
 'PASS CI'

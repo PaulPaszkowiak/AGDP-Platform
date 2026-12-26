@@ -9,3 +9,7 @@ Probe mit SDK 10.0.405. Bei System.Console.WriteLine(42) fehlte das abschließen
 ## Lokaler P07-Test
 PowerShell 7 im Workspace. ./Platform/New-Project.ps1 probe-a ist ein Dry-run. -Apply erzeugt ausschließlich technische Offline-Proben unter runtime/projects. Eine gültige Teilkopie wird ergänzt, Konflikte stoppen. Keine Spielproduktion. Keine externen Konten oder Ports erforderlich.
 Lokaler CI-Ersatz per pwsh -NoProfile -File runtime/projects/probe-a/Tests/Check.ps1 ausführen. Nur Exit 0, PASS-Marker, leeres Fehlerprotokoll und geprüfter DLL-Hash zählen. Tests separat für probe-b. Keine automatische Veröffentlichung. Die Debug-DLL ist kein Clientdownload. Loopback.cs zusammen mit Template/Shared/Rules.cs als net10.0-Konsole prüfen. Keine echten Spieldaten. Bei Rückfall vorherigen Kandidatenstand separat prüfen und bestehende Projekte beibehalten.
+
+## Spielworkspaces
+
+Für neue Spiele den Eintrag game-generator-local aus runtime/registry/local-tools.json prüfen. Der [lokale Kandidat](Workspace/README.md) ergänzt GameReady. Gemeinsame [Rollen und Auslöser](Workspace/skills.json) werden nur bei Bedarf geladen. Bestehende Spiele verwenden den Einstieg in ihrer Workspace.json. Ohne kompatiblen Pin zuerst den Übernahmeplan prüfen.

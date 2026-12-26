@@ -1,0 +1,21 @@
+{
+ "version":"0.3.0",
+ "modes":{
+  "plan":["Orchestrator","Auftrag oder Blocker","einzelne Codezeile","Ziel und Grenzen","K03 K20 K21","TaskRecord","Platform/Foundation.ps1"],
+  "design":["Game Designer","neue Spielmechanik","reine Fehlerkorrektur","Idee und Nichtziele","K06 K07","GameSpec und Abnahme","GameSpec.json"],
+  "architecture":["Architect","Schnittstelle oder Modulgrenze","lokale Änderung","Vertrag und Abhängigkeiten","K01 K08 K15","ADR und Vertrag","Docs/Architecture.md"],
+  "develop":["Developer","klarer Änderungsauftrag","unklare Anforderungen","Modul und Akzeptanz","K07 K08","kleiner getesteter Diff","Shared/Rules.cs"],
+  "test":["QA","Änderung oder Defekt","reine Recherche","Soll und Reproduktion","K10","Testnachweis","Tests/Check.ps1"],
+  "assets":["Artist / UI-UX","Asset oder Oberfläche","reine Spiellogik","Herkunft und Rechte","K09 K15","Rechteprüfung","Tests/Assets.ps1"],
+  "release":["DevOps","Build oder Veröffentlichung","Gameplay","Artefakt und Freigabe","K11 K12 K14 K15","nur Freigabeplan","Docs/ReleaseManifest.example.json"],
+  "refactor":["Refactoring","gemessene Duplikate","bloße Vermutung","Messbasis","K08 K17","Regressionstest","Tests/Check.ps1"],
+  "knowledge":["Knowledge Manager","Wissenslücke","vorhandener Beleg","ID und Revision","K05 K19","verifizierter Beleg","Platform/Errors.ps1"],
+  "optimize":["Tooling","wiederholte Aufgabe","Einzelfall","Kandidat und Basiswert","K17 K18 K22","Benchmark und Rückfall","Platform/Workspace/workspace.mjs"],
+  "security":["Security Reviewer","Netzwerk oder Rechte","Offline-Layout","Risiko und Grenzen","K15","separate Prüfung","AGENTS.md"],
+  "budget":["Resource Manager","Quota oder Kontextwarnung","normaler Lauf","Messart und Reserve","K04 K20","Checkpoint und Pause","Platform/Foundation.ps1"]
+ },
+ "routes":{
+  "feature":["design","develop","test"],"fix":["develop","test"],"network":["architecture","security","develop","test"],
+  "ui":["assets","develop","test"],"build":["test","release"],"lookup":["knowledge"],"review":["optimize","test"]
+ }
+}
